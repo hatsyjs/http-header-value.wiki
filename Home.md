@@ -1,1 +1,1 @@
-[Supported HTTP Headers](./Supported-Headers)
+[Supported HTTP Headers](Supported-Headers)

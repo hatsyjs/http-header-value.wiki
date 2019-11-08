@@ -84,7 +84,7 @@ Supported [HTTP headers] and value parsing strategies best suited for them.
 | `Strict-Transport-Security` | [hthvParseSemiSep] | `max-age=63072000; includeSubDomains; preload`
 |                             | then [hthvFlatten]?
 | `TE`              | [hthvParse]     | `trailers, deflate;q=0.5`
-| `Timing-Allow-Origin` | [hthvParse] | `https://developer.mozilla.org, http://example.com`
+| `Timing-Allow-Origin` | [trivial] | `https://developer.mozilla.org, http://example.com`
 | `Tk`                  | [as-is]     | `N`
 | `Trailer`             | [trivial]   | `Date, Expires`
 | `Transfer-Encoding`   | [trivial]   | `gzip, chunked`

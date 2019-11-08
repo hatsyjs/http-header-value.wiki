@@ -108,22 +108,21 @@ Supported [HTTP headers] and value parsing strategies best suited for them.
 
 [as-is]: #as-is-values
 
-Some header values a better to be used verbatim.
-
-It's not just "better". It is actually "preferred".
+Some header values are better to be read verbatim.
 
 > `Location: http://example.com/matrix;param1=2?q=search`
 
-The above header introduces multiple issues to [hthvParse], as it contains separators. But it can be used verbatim instead.
+The above header introduces multiple issues to [hthvParse], as it contains separators. But it can be treated verbatim instead.
 
 Some header values may contain values in different formats.
 > `Retry-After: Wed, 21 Oct 2015 07:28:00 GMT` \
 > `Retry-After: 120`
 
-In this case it may be reasonable to use [hthvParse] to distinguish between the two forms. But in the above particuluar example this can be achieved is a more efficient way:
+In this case it may be reasonable to use [hthvParse] to distinguish between the two forms. But in the above particular example this can be achieved in a more efficient way:
 ```typescript
 const retryAfterSeconds = parseInt(retryAfter);
 let whenRetry: Date;
+
 if (isNaN(retryAfterSeconds)) {
   whenRetry = new Date(retryAfter);
 } else {
@@ -144,7 +143,7 @@ For example:
 > `Content-Language: de, en` \
 > `Clear-Site-Data: "cache", "cookies", "storage", "executionContexts"`
 
-All the above headers values contain just a comma-separated list of items, and can be parsed simply by splitting and trimming the string:
+All the above header values contain just a comma-separated list of items, and can be parsed simply by splitting and trimming the strings:
 ```javascript
 '"cache", "cookies", "storage", "executionContexts"'
 .split(',')

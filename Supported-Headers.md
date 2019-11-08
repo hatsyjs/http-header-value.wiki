@@ -63,7 +63,7 @@ Supported [HTTP headers] and a value parsing strategy best suited for them.
 |                   | then [hthvFlatten]?
 | `Large-Allocation` | [as-is]        | `500`
 | `Last-Modified`   | [as-is]         | `Wed, 21 Oct 2015 07:28:00 GMT`
-| `Link`            | ?               | `<https://example.com>; rel="preconnect"`
+| `Link`            | [hthvParse]     | `<https://example.com/index.html?mode=preconnect>; rel="preconnect"`
 | `Location`        | [as-is]         | `/index.html`
 | `Origin`          | [as-is]         | `https://developer.mozilla.org`
 | `Proxy-Authenticate`  | [hthvParse] | `Basic realm="Access to the internal site"``

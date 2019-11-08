@@ -29,8 +29,8 @@ Supported [HTTP headers] and a value parsing strategy best suited for them.
 | `Content-Length`      | [as-is]            | `2545434`
 | `Content-Location`    | [as-is]            | `/documents/foo?format=json`
 | `Content-Range`       | [hthvParse]        | `bytes 200-1000/67589`
-| `Content-Security-Policy` | ?              | `default-src 'self' http://example.com; connect-src 'none';`
-| `Content-Security-Policy-Report-Only`      | ? | `default-src 'self' http://example.com; connect-src 'none';`
+| `Content-Security-Policy` | [hthvParseDirectives] | `default-src 'self' http://example.com; connect-src 'none';`
+| `Content-Security-Policy-Report-Only` | [hthvParseDirectives] | `default-src 'self' http://example.com; connect-src 'none';`
 | `Content-Type`        | [hthvParse]        | `text/html; charset=UTF-8`
 |                       |                    | `multipart/form-data; boundary=----------974767299852498929531610575`
 | `Cookie`              | [hthvParseSemiSep] | `PHPSESSID=298zf09hf012fh2; csrftoken=u32t4o3tb3gg43; _gat=1`
@@ -47,7 +47,7 @@ Supported [HTTP headers] and a value parsing strategy best suited for them.
 | `Expect-CT`       | [hthvParse]     | `max-age=86400, enforce, report-uri="https://foo.example/report"`
 |                   | then [hthvFlatten]?
 | `Expires`         | [as-is]         | `Wed, 21 Oct 2015 07:28:00 GMT`
-| `Feature-Policy`  | ?               | `microphone 'none'; geolocation 'none'`
+| `Feature-Policy`  | [hthvParseDirectives] | `microphone 'none'; geolocation 'none'`
 | `Forwarded`       | [hthvParse]     | `for=192.0.2.60;proto=http;by=203.0.113.43`
 |                   |                 | `For="[2001:db8:cafe::17]:4711"`
 |                   |                 | `for=192.0.2.43, for=198.51.100.17`
@@ -88,18 +88,19 @@ Supported [HTTP headers] and a value parsing strategy best suited for them.
 | `Tk`                  | [as-is]     | `N`
 | `Trailer`             | [trivial]   | `Date, Expires`
 | `Transfer-Encoding`   | [trivial]   | `gzip, chunked`
-| `Upgrade-Insecure-Requests` | [as-is] | `1`
+| `Upgrade-Insecure-Requests` | [as-is]  | `1`
 | `User-Agent` | [hthvParseCommented] | `Mozilla/5.0 (iPhone; CPU iPhone OS 10_3_1 like Mac OS X) AppleWebKit/603.1.30 (KHTML, like Gecko) Version/10.0 Mobile/14E304 Safari/602.1`
-| `Vary`            | [trivial]       | `User-Agent, Accept-Language`
-| `Via`             | ?               | `HTTP/1.1 GWA, 1.0 fred, 1.1 p.example.net`
-| `WWW-Authenticate`    | [hthvParse] | `Basic realm="Access to the staging site", charset="UTF-8"`
-| `Want-Digest`     | [hthvParse]     | `SHA-512;q=0.3, sha-256, md5;q=0
-| `Warning`         | ? | `110 anderson/1.3.37 "Response is stale", 112 - "cache down" "Wed, 21 Oct 2015 07:28:00 GMT"`
+| `Vary`             | [trivial]             | `User-Agent, Accept-Language`
+| `Via`              | [hthvParseDirectives] | `HTTP/1.1 GWA, 1.0 fred, 1.1 p.example.net`
+| `WWW-Authenticate` | [hthvParse]           | `Basic realm="Access to the staging site", charset="UTF-8"`
+| `Want-Digest`      | [hthvParse]           | `SHA-512;q=0.3, sha-256, md5;q=0
+| `Warning`          | [hthvParseDirectives] | `110 anderson/1.3.37 "Response is stale", 112 - "cache down" "Wed, 21 Oct 2015 07:28:00 GMT"`
 
 [HTTP headers]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers
 [hthvFlatten]: https://surol.github.io/http-header-value/globals.html#hthvflatten
 [hthvParse]: https://surol.github.io/http-header-value/globals.html#hthvparse
 [hthvParseCommented]: https://surol.github.io/http-header-value/globals.html#hthvparsecommented
+[hthvParseDirectives]: https://surol.github.io/http-header-value/globals.html#hthvparsedirectives
 [hthvParseSemiSep]: https://surol.github.io/http-header-value/globals.html#hthvparsesemisep
 [hthvParseURIs]: https://surol.github.io/http-header-value/globals.html#hthvparseuris
 

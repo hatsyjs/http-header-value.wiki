@@ -34,6 +34,7 @@ Supported [HTTP headers] and a value parsing strategy best suited for them.
 | `Content-Type`        | [hthvParse]        | `text/html; charset=UTF-8`
 |                       |                    | `multipart/form-data; boundary=----------974767299852498929531610575`
 | `Cookie`              | [hthvParseSemiSep] | `PHPSESSID=298zf09hf012fh2; csrftoken=u32t4o3tb3gg43; _gat=1`
+|                       | then [hthvFlatten]?
 | `Cross-Origin-Resource-Policy` | [as-is]   | `same-origin`
 | `DNT`             | [as-is]         |  `1`
 | `Date`            | [as-is]         | `Wed, 21 Oct 2015 07:28:00 GMT`
@@ -43,7 +44,8 @@ Supported [HTTP headers] and a value parsing strategy best suited for them.
 |                   |                 | `W/"0815"`
 | `Early-Data`      | [as-is]         | `1`
 | `Expect`          | [as-is]         | `100-continue`
-| `Expect-CT`       | ?               | `max-age=86400, enforce, report-uri="https://foo.example/report"`
+| `Expect-CT`       | [hthvParse]     | `max-age=86400, enforce, report-uri="https://foo.example/report"`
+|                   | then [hthvFlatten]?
 | `Expires`         | [as-is]         | `Wed, 21 Oct 2015 07:28:00 GMT`
 | `Feature-Policy`  | ?               | `microphone 'none'; geolocation 'none'`
 | `Forwarded`       | [hthvParse]     | `for=192.0.2.60;proto=http;by=203.0.113.43`
@@ -57,7 +59,8 @@ Supported [HTTP headers] and a value parsing strategy best suited for them.
 | `If-Range`        | [hthvParse]     | `W/"675af34563dc-tr34"`
 |                   |                 | `Wed, 21 Oct 2015 07:28:00 GMT`
 | `If-Unmodified-Since` | [as-is]     | `Wed, 21 Oct 2015 07:28:00 GMT`
-| `Keep-Alive`      | ?               | `timeout=5, max=1000`
+| `Keep-Alive`      | [hthvParse]     | `timeout=5, max=1000`
+|                   | then [hthvFlatten]?
 | `Large-Allocation` | [as-is]        | `500`
 | `Last-Modified`   | [as-is]         | `Wed, 21 Oct 2015 07:28:00 GMT`
 | `Link`            | ?               | `<https://example.com>; rel="preconnect"`
@@ -79,6 +82,7 @@ Supported [HTTP headers] and a value parsing strategy best suited for them.
 | `Set-Cookie`      | [hthvParse]     | `id=a3fWa; Expires=Wed, 21 Oct 2015 07:28:00 GMT, __Host-ID=123; Secure; Path=/`
 | `SourceMap`       | [as-is]         | `/path/to/file.js.map`
 | `Strict-Transport-Security` | ?     | `max-age=63072000; includeSubDomains; preload`
+|                   | then [hthvFlatten]?
 | `TE`              | [hthvParse]     | `trailers, deflate;q=0.5`
 | `Timing-Allow-Origin` | [hthvParse] | `https://developer.mozilla.org, http://example.com`
 | `Tk`                  | [as-is]     | `N`
@@ -93,6 +97,7 @@ Supported [HTTP headers] and a value parsing strategy best suited for them.
 | `Warning`         | ? | `110 anderson/1.3.37 "Response is stale", 112 - "cache down" "Wed, 21 Oct 2015 07:28:00 GMT"`
 
 [HTTP headers]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers
+[hthvFlatten]: https://surol.github.io/http-header-value/globals.html#hthvflatten
 [hthvParse]: https://surol.github.io/http-header-value/globals.html#hthvparse
 [hthvParseCommented]: https://surol.github.io/http-header-value/globals.html#hthvparsecommented
 [hthvParseSemiSep]: https://surol.github.io/http-header-value/globals.html#hthvparsesemisep

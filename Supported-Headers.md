@@ -68,8 +68,8 @@ Supported [HTTP headers] and a value parsing strategy best suited for them.
 | `Origin`          | [as-is]         | `https://developer.mozilla.org`
 | `Proxy-Authenticate`  | [hthvParse] | `Basic realm="Access to the internal site"``
 | `Proxy-Authorization` | [hthvParse] | `Basic YWxhZGRpbjpvcGVuc2VzYW1l`
-| `Public-Key-Pins` | ?               | `pin-sha256="cUPcTAZWKaASuYWhhneDttWpY3oBAkE3h2+soZS7sWs="; pin-sha256="M8HztCzM3elUxkcjR2S5P4hhyBNf6lHkmjAHKhpGPWE="; max-age=5184000; includeSubDomains; report-uri="https://www.example.org/hpkp-report"`
-| `Public-Key-Pins-Report-Only` | ?   | `pin-sha256="cUPcTAZWKaASuYWhhneDttWpY3oBAkE3h2+soZS7sWs="; pin-sha256="M8HztCzM3elUxkcjR2S5P4hhyBNf6lHkmjAHKhpGPWE="; includeSubDomains; report-uri="https://www.example.org/hpkp-report"`
+| `Public-Key-Pins` | [hthvParse]     | `pin-sha256="cUPcTAZWKaASuYWhhneDttWpY3oBAkE3h2+soZS7sWs="; pin-sha256="M8HztCzM3elUxkcjR2S5P4hhyBNf6lHkmjAHKhpGPWE="; max-age=5184000; includeSubDomains; report-uri="https://www.example.org/hpkp-report"`
+| `Public-Key-Pins-Report-Only` | [hthvParse] | `pin-sha256="cUPcTAZWKaASuYWhhneDttWpY3oBAkE3h2+soZS7sWs="; pin-sha256="M8HztCzM3elUxkcjR2S5P4hhyBNf6lHkmjAHKhpGPWE="; includeSubDomains; report-uri="https://www.example.org/hpkp-report"`
 | `Range`           | [hthvParse]     | `bytes=200-1000, 2000-6576, 19000-`
 | `Referer`         | [as-is]         | `https://developer.mozilla.org/en-US/docs/Web/JavaScript`
 | `Referrer-Policy` | [as-is]         | `strict-origin-when-cross-origin`

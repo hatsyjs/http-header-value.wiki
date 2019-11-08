@@ -1,4 +1,4 @@
-Supported [HTTP headers] and a value parsing strategy best suited for them.
+Supported [HTTP headers] and a value parsing strategies best suited for them.
 
 | Header Name       | Parsing Strategy | Value Examples
 | :---              | :---            | :---

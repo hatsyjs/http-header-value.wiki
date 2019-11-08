@@ -93,7 +93,7 @@ Supported [HTTP headers] and value parsing strategies best suited for them.
 | `Vary`             | [trivial]             | `User-Agent, Accept-Language`
 | `Via`              | [hthvParseDirectives] | `HTTP/1.1 GWA, 1.0 fred, 1.1 p.example.net`
 | `WWW-Authenticate` | [hthvParse]           | `Basic realm="Access to the staging site", charset="UTF-8"`
-| `Want-Digest`      | [hthvParse]           | `SHA-512;q=0.3, sha-256, md5;q=0
+| `Want-Digest`      | [hthvParse]           | `SHA-512;q=0.3, sha-256, md5;q=0`
 | `Warning`          | [hthvParseDirectives] | `110 anderson/1.3.37 "Response is stale", 112 - "cache down" "Wed, 21 Oct 2015 07:28:00 GMT"`
 
 [HTTP headers]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers

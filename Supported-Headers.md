@@ -81,8 +81,8 @@ Supported [HTTP headers] and a value parsing strategy best suited for them.
 | `Server-Timing`   | [hthvParse]     | `cache;desc="Cache Read";dur=23.2`
 | `Set-Cookie`      | [hthvParse]     | `id=a3fWa; Expires=Wed, 21 Oct 2015 07:28:00 GMT, __Host-ID=123; Secure; Path=/`
 | `SourceMap`       | [as-is]         | `/path/to/file.js.map`
-| `Strict-Transport-Security` | ?     | `max-age=63072000; includeSubDomains; preload`
-|                   | then [hthvFlatten]?
+| `Strict-Transport-Security` | [hthvParseSemiSep] | `max-age=63072000; includeSubDomains; preload`
+|                             | then [hthvFlatten]?
 | `TE`              | [hthvParse]     | `trailers, deflate;q=0.5`
 | `Timing-Allow-Origin` | [hthvParse] | `https://developer.mozilla.org, http://example.com`
 | `Tk`                  | [as-is]     | `N`

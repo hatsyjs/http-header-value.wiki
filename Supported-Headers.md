@@ -79,7 +79,7 @@ Supported [HTTP headers] and value parsing strategies best suited for them.
 | `Sec-WebSocket-Accept` | [as-is]    | `s3pPLMBiTxaQ9kYGzzhZRbK+xOo=`
 | `Server`     | [hthvParseCommented] | `Apache/2.4.1 (Unix)`
 | `Server-Timing`   | [hthvParse]     | `cache;desc="Cache Read";dur=23.2`
-| `Set-Cookie`      | [hthvParse]     | `id=a3fWa; Expires=Wed, 21 Oct 2015 07:28:00 GMT, __Host-ID=123; Secure; Path=/`
+| `Set-Cookie`      | [hthvParseDT]   | `id=a3fWa; Expires=Wed, 21 Oct 2015 07:28:00 GMT, __Host-ID=123; Secure; Path=/`
 | `SourceMap`       | [as-is]         | `/path/to/file.js.map`
 | `Strict-Transport-Security` | [hthvParseSemiSep] | `max-age=63072000; includeSubDomains; preload`
 |                             | then [hthvFlatten]?
@@ -99,6 +99,7 @@ Supported [HTTP headers] and value parsing strategies best suited for them.
 [HTTP headers]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers
 [hthvFlatten]: https://hatsyjs.github.io/http-header-value/globals.html#hthvFlatten
 [hthvParse]: https://hatsyjs.github.io/http-header-value/globals.html#hthvParse
+[hthvParseDT]: https://hatsyjs.github.io/http-header-value/globals.html#hthvParseDT
 [hthvParseCommented]: https://hatsyjs.github.io/http-header-value/globals.html#hthvParseCommented
 [hthvParseDirectives]: https://hatsyjs.github.io/http-header-value/globals.html#hthvParseDirectives
 [hthvParseSemiSep]: https://hatsyjs.github.io/http-header-value/globals.html#hthvParseSemiSep
@@ -118,7 +119,7 @@ Some header values may contain values in different formats.
 > `Retry-After: Wed, 21 Oct 2015 07:28:00 GMT` \
 > `Retry-After: 120`
 
-In this case it may be reasonable to use [hthvParse] to distinguish between the two forms. But in the above particular example this can be achieved in a more efficient way:
+In this case it may be reasonable to use [hthvParseDT] to distinguish between the two forms. But in the above particular example this can be achieved in a more efficient way:
 ```typescript
 const retryAfterSeconds = parseInt(retryAfter);
 let whenRetry: Date;
@@ -153,4 +154,3 @@ All the above header values contain just a comma-separated list of items, and ca
 // There is no actual need to remove double quotes here,
 // as they always present.
 ```
-

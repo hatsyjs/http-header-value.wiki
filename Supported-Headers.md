@@ -97,12 +97,12 @@ Supported [HTTP headers] and value parsing strategies best suited for them.
 | `Warning`          | [hthvParseDirectives] | `110 anderson/1.3.37 "Response is stale", 112 - "cache down" "Wed, 21 Oct 2015 07:28:00 GMT"`
 
 [HTTP headers]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers
-[hthvFlatten]: https://hatsyjs.github.io/http-header-value/globals.html#hthvflatten
-[hthvParse]: https://hatsyjs.github.io/http-header-value/globals.html#hthvparse
-[hthvParseCommented]: https://hatsyjs.github.io/http-header-value/globals.html#hthvparsecommented
-[hthvParseDirectives]: https://hatsyjs.github.io/http-header-value/globals.html#hthvparsedirectives
-[hthvParseSemiSep]: https://hatsyjs.github.io/http-header-value/globals.html#hthvparsesemisep
-[hthvParseURIs]: https://hatsyjs.github.io/http-header-value/globals.html#hthvparseuris
+[hthvFlatten]: https://hatsyjs.github.io/http-header-value/globals.html#hthvFlatten
+[hthvParse]: https://hatsyjs.github.io/http-header-value/globals.html#hthvParse
+[hthvParseCommented]: https://hatsyjs.github.io/http-header-value/globals.html#hthvParseCommented
+[hthvParseDirectives]: https://hatsyjs.github.io/http-header-value/globals.html#hthvParseDirectives
+[hthvParseSemiSep]: https://hatsyjs.github.io/http-header-value/globals.html#hthvParseSemiSep
+[hthvParseURIs]: https://hatsyjs.github.io/http-header-value/globals.html#hthvParseURIs
 
 ### As Is Values
 
